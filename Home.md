@@ -6,9 +6,17 @@ This is a working list of planned use cases.
 
 #### Load aircraft data
 Load data from existing file such as Sherlock or NATS.  Each file may contain data for multiple aircraft, with features such as longitude and latitude, velocity, etc. over time.
+- Input: filename of data file
+- Output: DataFrame
 
 #### Analyze a given scenario using a safety function
 Using a given scenario represented in table format, apply a safety function (e.g., groundSSD), which produces results for the safety metric of each aircraft at each time point.
+
+- Input: DataFrame containing scenario data
+  - **TODO**: Can we define the minimum required columns that must exist in the DataFrame?  It looks like `groundSSD` is only using `time`, `latitude`, and `longitude` in the calculations, although it does grab other columns (e.g. `rocd`, `tas`, etc.)
+- Output:
+  - **TODO**: DataFrame containing `time`, `callsign`, and `fpf` columns?  What about a dictionary {callsign:Series} where Series is indexed by time?
+  - **TODO**: Other output?
 
 #### Propagate uncertainty in safety function parameter
 For a given scenario, uncertainty is considered in one of the safety function parameters (e.g., lookahead time).  Ideally, the uncertainty definition is predefined so that the user only provides the scenario.  Output may be bounds on each aircraft's safety metric over time, or perhaps a probability metric (todo: how to consider time?)
