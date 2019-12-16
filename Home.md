@@ -17,7 +17,7 @@ Using a given scenario represented in table format, apply a safety function (e.g
 - Output:
   - **TODO**: DataFrame containing `time`, `callsign`, and `fpf` columns?  What about a dictionary {callsign:Series} where Series is indexed by time?
   - **TODO**: Other output?
-  - *COMMENT FROM ERIN** I like the idea of having the output be the dictionary with {callsign:Series}. Would it then be easier to combine the results into a DataFrame from the probabilistic analysis? Also, there are currently no other output from the groundSSD function, although number of conflicts detected at a given time instant could be of interest. It is a function 
+  - **COMMENT FROM ERIN** I like the idea of having the output be the dictionary with {callsign:Series}. Would it then be easier to combine the results into a DataFrame from the probabilistic analysis? Also, there are currently no other output from the groundSSD function, although number of conflicts detected at a given time instant could be of interest. It is a function 
 
 #### Propagate uncertainty in safety function parameter
 For a given scenario, uncertainty is considered in one of the safety function parameters (e.g., lookahead time).  Ideally, the uncertainty definition is predefined so that the user only provides the scenario.  Output may be bounds on each aircraft's safety metric over time, or perhaps a probability metric (todo: how to consider time?)
