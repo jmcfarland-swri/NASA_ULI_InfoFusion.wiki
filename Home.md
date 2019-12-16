@@ -13,10 +13,11 @@ Load data from existing file such as Sherlock or NATS.  Each file may contain da
 Using a given scenario represented in table format, apply a safety function (e.g., groundSSD), which produces results for the safety metric of each aircraft at each time point.
 
 - Input: DataFrame containing scenario data
-  - **TODO**: Can we define the minimum required columns that must exist in the DataFrame?  It looks like `groundSSD` is only using `time`, `latitude`, and `longitude` in the calculations, although it does grab other columns (e.g. `rocd`, `tas`, etc.)
+  - The minimum required columns that must exist in the DataFrame to compute safety using the `groundSSD` function are `callsign`,`time`, `latitude`, `longitude`, `tas`, and `heading`.
 - Output:
   - **TODO**: DataFrame containing `time`, `callsign`, and `fpf` columns?  What about a dictionary {callsign:Series} where Series is indexed by time?
   - **TODO**: Other output?
+  - *COMMENT FROM ERIN** I like the idea of having the output be the dictionary with {callsign:Series}. Would it then be easier to combine the results into a DataFrame from the probabilistic analysis? Also, there are currently no other output from the groundSSD function, although number of conflicts detected at a given time instant could be of interest. It is a function 
 
 #### Propagate uncertainty in safety function parameter
 For a given scenario, uncertainty is considered in one of the safety function parameters (e.g., lookahead time).  Ideally, the uncertainty definition is predefined so that the user only provides the scenario.  Output may be bounds on each aircraft's safety metric over time, or perhaps a probability metric (todo: how to consider time?)
@@ -30,7 +31,7 @@ Execute NATS analysis and process the results with a safety function.  User inpu
 #### Uncertainty propagation with NATS analysis and safety function
 Probability distribution is assigned to certain NATS simulation parameters and/or safety function parameters.  Output is safety metric bounds over time per aircraft.
 
-Todo: what is the scope of random variables that may be considered, distribution types, etc.?  To what extent are these predefined? 
+ -**TODO**: what is the scope of random variables that may be considered, distribution types, etc.?  To what extent are these predefined? 
 
 ## Visualization
 
